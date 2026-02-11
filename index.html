@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madara Trần - Huấn Luyện HSGQG Môn Tin Học</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #020817; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .animate-pulse-slow { animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Inline SVG Icons with Fragment wrappers to fix Adjacent JSX elements error
+        const Icon = ({ name, className = "w-6 h-6" }) => {
+            const icons = {
+                trophy: <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6m12 5h1.5a2.5 2.5 0 0 0 0-5H18M6 22h12M10 22h4m-2-15v15m-7-13a7 7 0 0 0 14 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>,
+                target: (
+                    <>
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2"/>
+                        <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" strokeWidth="2"/>
+                        <circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" strokeWidth="2"/>
+                    </>
+                ),
+                zap: <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>,
+                globe: (
+                    <>
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" stroke="currentColor" strokeWidth="2"/>
+                    </>
+                ),
+                brain: (
+                    <>
+                        <path d="M9.5 2a5 5 0 0 1 0 10 5 5 0 0 1 0-10z" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.5"/>
+                        <path d="M14.5 2a5 5 0 0 1 0 10 5 5 0 0 1 0-10z" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.5"/>
+                        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="2"/>
+                    </>
+                ),
+                code: <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>,
+                external: (
+                    <>
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M15 3h6v6M10 14L21 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </>
+                ),
+                chevron: <path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>,
+                check: <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            };
+            return (
+                <svg viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {icons[name] || icons.code}
+                </svg>
+            );
+        };
+
+        const App = () => {
+            const [scrolled, setScrolled] = useState(false);
+            const REGISTRATION_LINK = "https://forms.gle/hEx6uQtbhuFssVhu5";
+
+            useEffect(() => {
+                const handleScroll = () => setScrolled(window.scrollY > 50);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const achievements = [
+                { id: 1, title: "3 GIẢI NHÌ QG", desc: "Lớp 10 - Năm 2026", icon: "trophy", color: "text-cyan-400", border: "border-cyan-500/30" },
+                { id: 2, title: "6 NHẤT QG", desc: "16 Nhì, 19 Ba, 20 KK", icon: "target", color: "text-yellow-400", border: "border-yellow-500/30" },
+                { id: 3, title: "2 HCV OLP 30/4", desc: "7 HCB, 9 HCĐ (2025)", icon: "zap", color: "text-orange-400", border: "border-orange-500/30" },
+                { id: 4, title: "TOP ĐẦU THT", desc: "2 Nhì, 4 Ba, 2 KK (2025)", icon: "globe", color: "text-purple-400", border: "border-purple-500/30" }
+            ];
+
+            return (
+                <div className="min-h-screen text-slate-200 selection:bg-cyan-500/30">
+                    {/* Glow Backgrounds */}
+                    <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+                        <div className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-cyan-900/20 blur-[120px] rounded-full animate-pulse-slow"></div>
+                        <div className="absolute -bottom-[10%] -right-[10%] w-[50%] h-[50%] bg-blue-900/20 blur-[120px] rounded-full animate-pulse-slow"></div>
+                    </div>
+
+                    {/* Navbar */}
+                    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-[#020817]/90 backdrop-blur-md py-4 border-b border-white/10' : 'bg-transparent py-6'}`}>
+                        <div className="container mx-auto px-6 flex justify-between items-center">
+                            <div className="flex items-center gap-2">
+                                <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-cyan-500/20">M</div>
+                                <span className="text-xl font-bold tracking-tighter text-white uppercase">Madara <span className="text-cyan-400">Trần</span></span>
+                            </div>
+                            <a href={REGISTRATION_LINK} target="_blank" className="bg-cyan-600 hover:bg-cyan-500 text-white px-6 py-2 rounded-full text-sm font-bold transition-all active:scale-95 shadow-lg shadow-cyan-900/40">
+                                Đăng ký ngay
+                            </a>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section className="pt-40 pb-20 px-6">
+                        <div className="container mx-auto text-center">
+                            <div className="inline-block px-4 py-1.5 mb-6 border border-cyan-500/30 rounded-full bg-cyan-500/5 text-cyan-400 text-xs font-bold tracking-widest uppercase">
+                                Chương trình đào tạo HSGQG & IOI
+                            </div>
+                            <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                                MADARA TRẦN - HUẤN LUYỆN <br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">MÔN TIN HỌC</span>
+                            </h1>
+                            <p className="text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                                Từ nền tảng vững chắc đến đỉnh cao Olympic – <br />
+                                Rèn luyện tư duy thuật toán bản chất cho học sinh giỏi Quốc gia & Quốc tế.
+                            </p>
+                            <a href={REGISTRATION_LINK} target="_blank" className="inline-flex items-center gap-2 px-10 py-4 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold text-lg shadow-xl shadow-cyan-900/40 transition-all hover:-translate-y-1">
+                                Link Đăng Ký Học <Icon name="external" className="w-5 h-5" />
+                            </a>
+                        </div>
+                    </section>
+
+                    {/* Achievements */}
+                    <section className="py-20 bg-white/[0.02]">
+                        <div className="container mx-auto px-6">
+                            <h2 className="text-center text-3xl font-bold text-white mb-16 flex items-center justify-center gap-3">
+                                <Icon name="trophy" className="w-8 h-8 text-yellow-500" /> THÀNH TÍCH ĐÀO TẠO NỔI BẬT
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {achievements.map(item => (
+                                    <div key={item.id} className={`glass-card p-8 rounded-2xl border ${item.border} hover:scale-105 transition-transform group`}>
+                                        <div className={`mb-6 ${item.color} group-hover:rotate-12 transition-transform`}>
+                                            <Icon name={item.icon} className="w-10 h-10" />
+                                        </div>
+                                        <h3 className="text-2xl font-black text-white mb-2">{item.title}</h3>
+                                        <p className="text-slate-400 font-medium">{item.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Philosophy */}
+                    <section className="py-24 px-6">
+                        <div className="container mx-auto max-w-4xl">
+                            <div className="glass-card p-10 md:p-16 rounded-[2rem] border border-cyan-500/20 text-center relative overflow-hidden">
+                                <div className="absolute top-0 right-0 p-8 opacity-5 scale-150"><Icon name="code" className="w-32 h-32" /></div>
+                                <h2 className="text-white text-3xl font-bold mb-8">PHƯƠNG PHÁP & TRIẾT LÝ</h2>
+                                <p className="text-2xl md:text-3xl font-medium text-white italic leading-relaxed mb-12">
+                                    "Giải được một bài khó là <span className="text-cyan-400 font-bold">kỹ năng</span>. <br/>
+                                    Hiểu được <span className="text-cyan-400 font-bold">bản chất</span> để giải mọi bài tương tự mới là <span className="text-yellow-500 font-bold">đẳng cấp</span>."
+                                </p>
+                                <div className="grid md:grid-cols-3 gap-6 text-left">
+                                    {["Dạy bản chất", "Phân tầng bài tập", "Theo sát lộ trình"].map((t, i) => (
+                                        <div key={i} className="flex items-center gap-3 text-slate-300">
+                                            <Icon name="check" className="w-5 h-5 text-cyan-400" />
+                                            <span className="font-semibold">{t}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="py-20 border-t border-white/5 text-center">
+                        <div className="container mx-auto px-6">
+                            <div className="w-16 h-16 bg-cyan-600 rounded-2xl flex items-center justify-center font-bold text-white text-3xl mx-auto mb-6 shadow-2xl shadow-cyan-500/30">M</div>
+                            <h3 className="text-2xl font-bold text-white mb-8 tracking-widest">MADARA TRẦN TRAINING</h3>
+                            <a href={REGISTRATION_LINK} target="_blank" className="group relative inline-flex items-center justify-center px-10 py-4 font-bold text-white border-2 border-cyan-500 rounded-xl overflow-hidden transition-all hover:scale-105">
+                                <span className="relative z-10 flex items-center gap-3">Đăng ký học ngay hôm nay <Icon name="chevron" className="w-5 h-5" /></span>
+                                <div className="absolute inset-0 bg-cyan-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                            </a>
+                            <p className="mt-12 text-slate-500 text-sm italic">© 2026 Madara Trần. Đào tạo HSGQG & Tin học trẻ.</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
